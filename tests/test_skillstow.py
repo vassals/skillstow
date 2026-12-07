@@ -344,11 +344,20 @@ Read `scripts/a.py` from the directory.
         self.assertEqual(self.issues("verify", self.zip), ["DUPLICATE_MEMBER"])
 
     def test_verify_rejects_nonportable_paths(self):
-        for bad in ("../etc", "aux.txt", "docs/guide.", "docs\\file.txt", "docs//file.md", "//"):
+        for bad in ("../etc", "aux.txt", "docs/guide.", "docs//file.md", "docs///file.md"):
             with self.subTest(bad=bad):
                 self.make_zip([(f"{ROOT}/{bad}", "data")])
-                issue = self.issues("verify", self.zip)
-                self.assertIn(issue[0], ("BAD_PATH", "BAD_ZIP"))
+                self.assertEqual(self.issues("verify", self.zip), ["BAD_PATH"])
+
+    def test_zip_backslash_rejection_is_portable(self):
+        # ZipInfo normalizes Windows separators when writing. Change the raw
+        # name in both headers so this fixture is the same on every platform.
+        path = f"{ROOT}/docs~file.txt"
+        self.make_zip([(path, b"data")])
+        raw = self.zip.read_bytes()
+        self.assertEqual(raw.count(path.encode()), 2)
+        self.zip.write_bytes(raw.replace(path.encode(), path.replace("~", "\\").encode()))
+        self.assertEqual(self.issues("verify", self.zip), ["BAD_PATH"])
 
     def test_zip_layout_and_dotfile_rejection(self):
         main = (f"{ROOT}/SKILL.md", HEADER + "# Review\n")
