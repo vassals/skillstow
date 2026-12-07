@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillStow — Ship the whole Agent Skill</title>
+  <meta name="description" content="Try SkillStow, an open-source CLI that checks SKILL.md references, builds reproducible ZIPs, and compares an archive against its source.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="wordmark" href="./">SkillStow</a>
+      <a href="https://github.com/vassals/skillstow">View on GitHub ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">A local CLI for Agent Skills</p>
+      <h1 id="page-title">Ship the whole skill.</h1>
+      <p class="intro">Missing references and stripped executable bits can break a skill that worked in your checkout. SkillStow checks what ships and lets you reproduce the same ZIP from the same files.</p>
+      <p><a class="button primary" href="https://github.com/vassals/skillstow#quick-start-30-seconds">Get started with the CLI</a></p>
+    </section>
+    <section class="section" aria-labelledby="demo-title">
+      <h2 id="demo-title">Try a real bundle</h2>
+      <p>The <strong>meeting-brief</strong> sample ships with its instructions, a guide, a template, and a Python checker. Build it from the repository, or download the exact sample ZIP and check its fingerprint below.</p>
+      <pre class="terminal" aria-label="Example CLI output"><code>$ skillstow pack examples/meeting-brief
+Packed meeting-brief: 4 files, 2003 bytes
+ZIP: meeting-brief.zip
+
+$ skillstow verify meeting-brief.zip --against examples/meeting-brief
+Verified meeting-brief: 4 files, 2003 bytes</code></pre>
+      <ul class="inventory" aria-label="Archive members">
+        <li><code>meeting-brief/SKILL.md</code></li>
+        <li><code>meeting-brief/assets/brief.md</code></li>
+        <li><code>meeting-brief/references/editing.md</code></li>
+        <li><code>meeting-brief/scripts/check_brief.py</code></li>
+      </ul>
+      <div class="actions">
+        <a class="button secondary" href="meeting-brief.zip" download>Download the sample ZIP</a>
+        <button type="button" class="button secondary" id="choose" hidden>Choose a ZIP to check</button>
+      </div>
+      <input type="file" id="archive" accept=".zip,application/zip" hidden>
+      <p class="fingerprint">Sample SHA-256<br><code id="expected">dbfe1495899051805b604221be84cdf779fb6b37aa45bdcb0b62e9c4fca09c37</code></p>
+      <p id="status" class="result" role="status" hidden></p>
+      <p class="note">Your file stays in your browser. This demo compares its SHA-256 with the sample; use the CLI to validate any other skill ZIP.</p>
+    </section>
+    <section class="section usage" aria-labelledby="commands-title">
+      <h2 id="commands-title">Three commands, one release check</h2>
+      <dl>
+        <div><dt><code>check</code></dt><dd>Catch broken local links, a mismatched skill name, and paths that won't travel between filesystems.</dd></div>
+        <div><dt><code>pack</code></dt><dd>Build a reproducible ZIP with all regular files, stable paths and timestamps, and executable flags from POSIX filesystems.</dd></div>
+        <div><dt><code>verify --against</code></dt><dd>Compare the published ZIP with your source tree. No extraction, network requests, or script execution in the CLI.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <p>MIT licensed · <a href="https://github.com/vassals/skillstow">Source and documentation</a></p>
+  </footer>
+</body>
+</html>

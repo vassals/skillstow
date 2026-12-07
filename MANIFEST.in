@@ -1,0 +1,2 @@
+include docs/index.html docs/meeting-brief.zip
+recursive-include examples/meeting-brief *.md *.py
